@@ -24,6 +24,30 @@
           "value": "这个问题考察普通删除–收缩不变量能否恢复顶点子集大小、诱导边数和跨割边数的联合分布。推论 6.7 已证明精细 Loopy 多项式能够恢复这一分布。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty graph has loopy and generalized degree polynomials equal to one. Isolated vertices appear in the loopy product and in all subsets that contain them. Loops count once inside a subset and zero times across its cut.",
+        "correspondence": {
+          "conclusion": "The generalized degree polynomial must be equal for the two graphs, as encoded by equality of exponent-triple multisets.",
+          "correspondence": "The vertex sets retain all vertices and edge lists retain occurrences. The recursive evaluator implements loopy contraction and deletion. The powerset statistic stores exactly the coefficients of Eq. (6.10).",
+          "definitions": "Page 6 gives the multigraph conventions. Definition 1.1 on p. 3 and Proposition 2.1 on p. 7 govern ordinary loopy evaluation. Eq. (6.10) on p. 29 specifies the generalized degree polynomial.",
+          "hypotheses": "Both graphs range independently over finite undirected multigraphs, with loops and parallel edges allowed. Equality of the ordinary loopy polynomials is the antecedent.",
+          "reviewer": "site-review-hUd4AvktkYPgYkFCVFS3F3jDeDp3HAodEX_CLdzn_78",
+          "scope": "The positive claim covers all finite undirected multigraphs as in Problem 11.3. Problem 11.4 replaces the conclusion by degree-sequence equality. Corollary 6.7 uses the refined invariant as its hypothesis.",
+          "source_statement": "Kirillov et al., arXiv:2609.07728v1, §11.1, p. 63, Problem 11.3 asks whether ordinary loopy determines the generalized degree polynomial."
+        },
+        "dependencies": "The frozen Lean input uses Mathlib polynomial and finite-set operations. The proof PR imports the pinned TrureTuring evaluator and disproof, with an explicit correspondence lemma for their ordinary loopy evaluations.",
+        "domains": "Each graph has a finite natural-labelled vertex set, a list of endpoint pairs and a natural loop count supported on the vertex set. Each edge occurrence is undirected and either endpoint order may be chosen.",
+        "evidence": {
+          "audit_sha256": "bfcdb0ecc83c19178127594a911d8f4459f1cec668ac131430580ed5279fef7f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5510cc602bc2421c84880ed7367f6d32e97820d49b4009340d8fe5ad086ce399"
+        },
+        "nonvacuity": "Any graph compared with itself gives an eligible pair. The TrureTuring solution exhibits two eight-vertex trees with one loop each, identical ordinary loopy polynomials and coefficients one and two on q²r²t².",
+        "preparer": "site-publication-7346072baf4bd7051dd2ed0fa1adba9e2323cd93",
+        "reviewer": "site-review-hUd4AvktkYPgYkFCVFS3F3jDeDp3HAodEX_CLdzn_78",
+        "source_sha256": "87242a1c092d091b62727d128482b79aab00f15dcfc6167361979cd1a794d54d",
+        "target_digest": "8e4377f9f95e1bf7dd03eef13457189bcbb1aff9eae0ff5eeba03d111ad105e4"
+      },
       "source": {
         "authors": [
           "Anatol Kirillov",
@@ -37,7 +61,7 @@
         "revision": "7346072baf4bd7051dd2ed0fa1adba9e2323cd93",
         "sha256": "87242a1c092d091b62727d128482b79aab00f15dcfc6167361979cd1a794d54d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8e4377f9f95e1bf7dd03eef13457189bcbb1aff9eae0ff5eeba03d111ad105e4"
     }
   }
