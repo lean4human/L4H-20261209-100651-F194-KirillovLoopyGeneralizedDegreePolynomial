@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Explicit vertex sets retain isolated vertices and the empty graph. Lists permit repeated pairs, and identical endpoints describe a loop.",
+      "clause": "finite-graph-domain",
+      "conclusion": "Assign distinct natural labels to each finite graph, order the edge occurrences and choose an endpoint ordering per edge. Every source graph then has a valid encoding.",
+      "definitions": "A finite set of natural labels lists the vertices. A list of endpoint pairs preserves the multiplicity of each undirected edge occurrence.",
+      "dependencies": "Finset and List carry all graph data here. The recursive equations on valid encodings realize the graph operations of Definition 1.1.",
+      "hypotheses": "Validity places every pending endpoint in its own vertex set and forces the loop accumulator to vanish away from that set.",
+      "nonvacuity": "Two empty edge lists with zero accumulators are valid on any vertex sets. Both counterexample encodings are valid on the labels zero through seven.",
+      "quantifiers": "The binders vary the two finite vertex sets, edge lists and loop-count functions independently. Either graph may have any finite order.",
+      "scope_and_credit": "Page 6 of Kirillov, Nenashev, Shapiro and Vaintrob gives the global finite undirected multigraph convention used by their Problem 11.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty graph produces the empty product one. An isolated vertex contributes x₀, and a single vertex with m loops contributes xₘ.",
+      "clause": "looped-base",
+      "conclusion": "After processing all diagonal entries in a loop-only graph, the product contains the x-variable of the final loop count once for each retained vertex.",
+      "definitions": "The variable x indexed by the loop count belongs to the multivariate ring over the integer polynomial coefficient ring, whose indeterminate is the independent variable t.",
+      "dependencies": "Mathlib supplies the polynomial variable, finite product and function update used in the base and diagonal branches.",
+      "hypotheses": "The diagonal branch consumes one occurrence, leaves the vertex set in place and increments its valid endpoint's accumulator by one.",
+      "nonvacuity": "A single vertex with an accumulated loop and one pending diagonal occurrence contributes x₂, just as an encoding with both loops accumulated does.",
+      "quantifiers": "The base value applies to every vertex set and every loop-count assignment once the pending list is empty. The diagonal branch handles each still-pending loop in turn.",
+      "scope_and_credit": "Definition 1.1(ii) and (iii) on page 3 give the disjoint-union product and one-vertex value. Multiplying the one-vertex values gives the frozen loop-only base.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Another copy parallel to the selected edge becomes a diagonal entry in the contraction branch. In the deletion branch that copy remains as an independent edge occurrence.",
+      "clause": "nonloop-recurrence",
+      "conclusion": "The frozen equation adds the contracted value to t times the deletion value, representing exactly the sum of Definition 1.1(i).",
+      "definitions": "The contraction identifies b with a throughout the remaining list, merges their accumulated loops and adds the selected occurrence as a new loop at a.",
+      "dependencies": "Both branches shorten the pending-edge list. Proposition 2.1 establishes independence of the choice of nonloop edge in the source recursion.",
+      "hypotheses": "With a and b both retained before contraction, erasing only b leaves the new representative a and all mapped endpoints valid. The deletion branch retains the vertex set.",
+      "nonvacuity": "For a single nonloop edge between two vertices, the contraction contributes x₁ and the deletion contributes t times x₀ squared.",
+      "quantifiers": "For any valid input whose head occurrence has distinct endpoints a and b, the recursive equation evaluates both branches of that occurrence.",
+      "scope_and_credit": "Page 3 defines loopy contraction and gives Eq. (1.1). Page 6 defines deletion of the specified edge occurrence, and page 7 proves choice independence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subset has inside count zero, and the full vertex set counts every edge occurrence including every loop exactly once.",
+      "clause": "inside-edges",
+      "conclusion": "The resulting natural number gives the exponent of r in the term associated with S in Eq. (6.10).",
+      "definitions": "The list filter requires both endpoints in S. The finite sum adds the loop multiplicity of each retained vertex of S.",
+      "dependencies": "Finset membership, List.filter and the loop-count sum implement the induced-edge statistic for both permitted representations of a loop.",
+      "hypotheses": "The endpoint conditions in validity ensure that pending edges are edges of the graph. Accumulated loops at vertices outside S contribute zero to the sum.",
+      "nonvacuity": "A diagonal entry at a vertex in S satisfies both endpoint tests and contributes one. Replacing it by an accumulated loop at that vertex has the same effect.",
+      "quantifiers": "For every chosen subset S of either input's vertex set, the inside count examines each pending occurrence and all loop counts at vertices of S.",
+      "scope_and_credit": "The source defines e_G(S) in its conventions on page 6 and uses it as an exponent on page 29. The frozen README spells out the loop convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both the empty and full subsets have cut size zero. A diagonal entry has equal endpoint membership, and an accumulated loop also has zero cut contribution.",
+      "clause": "cut-edges",
+      "conclusion": "The filter length is exactly the exponent of t in the term for S of the generalized degree polynomial.",
+      "definitions": "Unequal endpoint membership means one endpoint belongs to S and the other lies outside. This counts κ_G(S) minus e_G(S).",
+      "dependencies": "The only operations required are endpoint membership, propositional inequality and counting retained list entries in each argument graph.",
+      "hypotheses": "Valid edge endpoints belong to the graph's vertex set. Every edge with an endpoint in S is therefore either inside S or crosses from S to its complement.",
+      "nonvacuity": "In a two-vertex graph with k parallel edges and one vertex in S, each occurrence crosses and the filter length is k.",
+      "quantifiers": "The cut count is evaluated separately for each subset S and each graph, using the two membership propositions of every pending occurrence.",
+      "scope_and_credit": "Page 6 defines κ_G(S) and e_G(S). Immediately below Eq. (6.10) on page 29, the authors describe the exponent as the exactly-one-endpoint statistic.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both empty and full subsets occur. For an empty vertex set they are the same subset and give the single constant term one.",
+      "clause": "coefficient-multiset",
+      "conclusion": "The number of repeats of a triple is its polynomial coefficient. Equality of the two multisets is equivalent to coefficientwise polynomial equality.",
+      "definitions": "The three entries are subset cardinality, induced-edge count and cut size, in the variable order q, r, t of Eq. (6.10).",
+      "dependencies": "Mathlib's powerset contains each subset once and Multiset.map retains repeated images when different subsets yield the same triple.",
+      "hypotheses": "Each summand in Eq. (6.10) has coefficient one before like terms are collected, with distinct exponent triples indexing distinct monomials.",
+      "nonvacuity": "On a graph with two isolated vertices, both singleton subsets give the same triple (1, 0, 0), yielding coefficient two for q.",
+      "quantifiers": "The powerset ranges over every subset once for each input graph, and the map supplies exactly one triple for each such subset.",
+      "scope_and_credit": "The page 29 definition attributes GD to Crew via [Cr]. Corollary 6.7 on page 30 proves recovery from the refined loopy polynomial.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The proposition includes empty and disconnected graphs, and includes every looped tree. It introduces no same-order or looplessness premise.",
+      "clause": "determination-direction",
+      "conclusion": "The target concludes generalized degree equality. A valid pair with equal ordinary loopy values and different coefficients establishes the negation of this same target.",
+      "definitions": "Determination of one invariant by another means it is constant on each equality class of the determining invariant, expressed here by an implication.",
+      "dependencies": "The frozen statement uses Mathlib only. The separate Lean disproof maps the frozen recursive evaluator to the pinned TrureTuring evaluator before invoking result.",
+      "hypotheses": "The hypotheses are validity for each graph and ordinary loopy equality. The paper's default graph conventions allow loops and parallel copies.",
+      "nonvacuity": "The two eight-vertex trees with one loop each have equal ordinary loopy polynomials, with coefficients of q²r²t² equal respectively to one and two.",
+      "quantifiers": "The positive claim universally quantifies two independent graph encodings before assuming equality of their ordinary loopy polynomials.",
+      "scope_and_credit": "The p. 63 question belongs to Kirillov, Nenashev, Shapiro and Vaintrob. Their Corollary 6.7 concerns the refined invariant, and the ordinary disproof is credited to TrureTuring.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5510cc602bc2421c84880ed7367f6d32e97820d49b4009340d8fe5ad086ce399",
+  "repository": "lean4human/L4H-20261209-100651-F194-KirillovLoopyGeneralizedDegreePolynomial",
+  "reviewer_operation": "site-review-hUd4AvktkYPgYkFCVFS3F3jDeDp3HAodEX_CLdzn_78",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Page 6 of arXiv:2609.07728v1 makes every graph a finite undirected multigraph with loops and distinct parallel occurrences unless stated otherwise. The p. 63 Problem 11.3 makes no restriction. Every such graph can be encoded by a finite set of natural labels, a list of occurrences and a loop count supported on that set. Definition 1.1 on p. 3 and the choice independence of Proposition 2.1 on p. 7 identify the recursive ordinary evaluator with the source invariant. A pending loop simply increments its endpoint's count. A nonloop contraction keeps its occurrence as a loop while the deletion branch multiplies its value by t. In Eq. (6.10) on p. 29 the boundary exponent is κ_G(S) minus e_G(S), the number of occurrences with exactly one endpoint in S. The powerset multiset records the coefficient of every monomial indexed by the three subset statistics, so equality of these multisets gives exactly generalized degree polynomial equality. The Lean quantifiers and the two validity premises therefore give the entire equality implication asked by Problem 11.3. Corollary 6.7 treats determination by refined loopy. The pair in the paragraph immediately above Problem 11.3 has equal GD and unequal ordinary loopy, which concerns the reverse implication. The pinned TrureTuring result supplies the disproof of the frozen implication itself.",
+  "source_digest": "87242a1c092d091b62727d128482b79aab00f15dcfc6167361979cd1a794d54d",
+  "target_id": "proposition"
+}
