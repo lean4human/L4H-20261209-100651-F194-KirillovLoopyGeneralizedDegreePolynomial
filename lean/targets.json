@@ -9,5 +9,36 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-100651-F194-KirillovLoopyGeneralizedDegreePolynomial",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For all finite undirected multigraphs $G,H$, does $L_G=L_H$ imply $GD_G=GD_H$, where $L_G$ is the ordinary loopy polynomial and $GD_G$ is the generalized degree polynomial?",
+          "title": "Kirillov et al.’s Problem 11.3 on the loopy and generalized degree polynomials",
+          "value": "The question asks whether the ordinary deletion–contraction invariant captures the joint distribution of subset size, induced edge count, and cut size. The refined loopy polynomial recovers that distribution by Corollary 6.7."
+        },
+        "zh": {
+          "statement": "对任意两个有限无向多重图 $G,H$，若其普通 Loopy 多项式满足 $L_G=L_H$，它们的广义度多项式是否必有 $GD_G=GD_H$？",
+          "title": "Kirillov 等人的问题 11.3：普通 Loopy 多项式能否决定广义度多项式",
+          "value": "这个问题考察普通删除–收缩不变量能否恢复顶点子集大小、诱导边数和跨割边数的联合分布。推论 6.7 已证明精细 Loopy 多项式能够恢复这一分布。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Anatol Kirillov",
+          "Gleb Nenashev",
+          "Boris Shapiro",
+          "Arkady Vaintrob"
+        ],
+        "locator": "§11.1, p. 63, Problem 11.3 (“Does L_G determine the generalized degree polynomial GD_G?”).",
+        "path": "README.md",
+        "prior_credit": "Kirillov, Nenashev, Shapiro and Vaintrob ask Problem 11.3 and credit Logan Crew with the generalized degree polynomial in Eq. (6.10). Their Corollary 6.7 recovers it from the refined loopy polynomial. TrureTuring’s Lean refutation of determination by the ordinary polynomial uses two eight-vertex trees with one loop added to each.",
+        "revision": "7346072baf4bd7051dd2ed0fa1adba9e2323cd93",
+        "sha256": "87242a1c092d091b62727d128482b79aab00f15dcfc6167361979cd1a794d54d"
+      },
+      "state": "preparing",
+      "target_digest": "8e4377f9f95e1bf7dd03eef13457189bcbb1aff9eae0ff5eeba03d111ad105e4"
+    }
+  }
 }
