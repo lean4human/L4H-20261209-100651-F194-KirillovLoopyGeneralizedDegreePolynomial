@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For all finite undirected multigraphs $G,H$, does $L_G=L_H$ imply $GD_G=GD_H$, where $L_G$ is the ordinary loopy polynomial and $GD_G$ is the generalized degree polynomial?",
+      "id": "finite-graph-domain",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (V W : Finset ℕ) (E F : List (ℕ × ℕ)) (ell eta : ℕ → ℕ),\n    loopyGDValid V E ell → loopyGDValid W F eta →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Loops and parallel edges are allowed, and each edge occurrence counts separately. For a non-loop edge $e$, $G/e$ identifies its two endpoints and keeps $e$ as a loop at the merged vertex. $G-e$ deletes only that occurrence of $e$. With $\\ell_G(v)$ the number of loops at $v$, the ordinary loopy polynomial is given by\n$$\nL_G=L_{G/e}+tL_{G-e},\n\\qquad\nL_G=\\prod_{v\\in V(G)} x_{\\ell_G(v)}\\quad\\text{if all edges of }G\\text{ are loops}.",
+      "id": "looped-base",
+      "lean_fragment": "/-- The ordinary loopy polynomial. The coefficient-ring indeterminate is `t`. -/\nnoncomputable def loopyGDPolynomial : Finset ℕ → List (ℕ × ℕ) → (ℕ → ℕ) →\n    MvPolynomial ℕ (Polynomial ℤ)\n  | V, [], ell => ∏ v ∈ V, MvPolynomial.X (ell v)\n  | V, (a, b) :: E, ell =>\n      if a = b then\n        loopyGDPolynomial V E (loopyGDAddLoop ell a)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Loops and parallel edges are allowed, and each edge occurrence counts separately. For a non-loop edge $e$, $G/e$ identifies its two endpoints and keeps $e$ as a loop at the merged vertex. $G-e$ deletes only that occurrence of $e$. With $\\ell_G(v)$ the number of loops at $v$, the ordinary loopy polynomial is given by\n$$\nL_G=L_{G/e}+tL_{G-e},\n\\qquad",
+      "id": "nonloop-recurrence",
+      "lean_fragment": "  | V, (a, b) :: E, ell =>\n      if a = b then\n        loopyGDPolynomial V E (loopyGDAddLoop ell a)\n      else\n        loopyGDPolynomial (V.erase b) (E.map (loopyGDContractEdge a b))\n            (loopyGDContractLoops ell a b) +\n          MvPolynomial.C Polynomial.X * loopyGDPolynomial V E ell\ntermination_by V E ell => E.length\ndecreasing_by all_goals simp_wf",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $S\\subseteq V(G)$, let $e_G(S)$ count edges with both endpoints in $S$ and $c_G(S)$ count edges with exactly one endpoint in $S$. A loop contributes once to $e_G(S)$ if its vertex is in $S$. Then",
+      "id": "inside-edges",
+      "lean_fragment": "/-- A loop counts once among the edges inside its vertex subset. -/\ndef loopyGDInside (E : List (ℕ × ℕ)) (ell : ℕ → ℕ) (S : Finset ℕ) : ℕ :=\n  (E.filter fun e => e.1 ∈ S ∧ e.2 ∈ S).length + ∑ v ∈ S, ell v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $S\\subseteq V(G)$, let $e_G(S)$ count edges with both endpoints in $S$ and $c_G(S)$ count edges with exactly one endpoint in $S$. A loop contributes once to $e_G(S)$ if its vertex is in $S$. Then",
+      "id": "cut-edges",
+      "lean_fragment": "/-- Crossing edges have exactly one endpoint in the subset. -/\ndef loopyGDCrossing (E : List (ℕ × ℕ)) (S : Finset ℕ) : ℕ :=\n  (E.filter fun e => (e.1 ∈ S) ≠ (e.2 ∈ S)).length",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $S\\subseteq V(G)$, let $e_G(S)$ count edges with both endpoints in $S$ and $c_G(S)$ count edges with exactly one endpoint in $S$. A loop contributes once to $e_G(S)$ if its vertex is in $S$. Then\n$$\nGD_G(q,r,t)=\\sum_{S\\subseteq V(G)}q^{|S|}r^{e_G(S)}t^{c_G(S)}.",
+      "id": "coefficient-multiset",
+      "lean_fragment": "/-- Multiplicity of each exponent triple is its coefficient in the generalized degree polynomial. -/\ndef loopyGDTriples (V : Finset ℕ) (E : List (ℕ × ℕ)) (ell : ℕ → ℕ) :\n    Multiset (ℕ × ℕ × ℕ) :=\n  V.powerset.val.map fun S => (S.card, loopyGDInside E ell S, loopyGDCrossing E S)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For all finite undirected multigraphs $G,H$, does $L_G=L_H$ imply $GD_G=GD_H$, where $L_G$ is the ordinary loopy polynomial and $GD_G$ is the generalized degree polynomial?",
+      "id": "determination-direction",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (V W : Finset ℕ) (E F : List (ℕ × ℕ)) (ell eta : ℕ → ℕ),\n    loopyGDValid V E ell → loopyGDValid W F eta →\n      loopyGDPolynomial V E ell = loopyGDPolynomial W F eta →\n        loopyGDTriples V E ell = loopyGDTriples W F eta",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7346072baf4bd7051dd2ed0fa1adba9e2323cd93",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition states the positive implication for every pair of valid finite multigraph encodings and allows a disproof by a single separating pair.",
+      "credit": "Kirillov, Nenashev, Shapiro and Vaintrob ask Problem 11.3 and attribute the generalized degree polynomial to Crew. TrureTuring supplies the Lean disproof by two looped trees.",
+      "motivation": "Problem 11.3 asks whether ordinary loopy equality already fixes the joint distribution of vertex-subset size, induced-edge count and cut size.",
+      "statement": "For all finite undirected multigraphs $G,H$, does $L_G=L_H$ imply $GD_G=GD_H$, where $L_G$ is the ordinary loopy polynomial and $GD_G$ is the generalized degree polynomial?",
+      "title": "Kirillov et al.’s Problem 11.3 on the loopy and generalized degree polynomials"
+    },
+    "zh": {
+      "contribution": "冻结命题保留对所有有效有限多重图编码的正向蕴含，可用一对满足前提却给出不同广义度多项式的图否证。",
+      "credit": "Kirillov、Nenashev、Shapiro 和 Vaintrob 提出问题 11.3，并将广义度多项式归功于 Crew。TrureTuring 给出两棵带环树的 Lean 否证。",
+      "motivation": "问题 11.3 询问普通 Loopy 多项式能否恢复顶点子集大小、诱导边数及跨割边数的联合分布。",
+      "statement": "对任意两个有限无向多重图 $G,H$，若其普通 Loopy 多项式满足 $L_G=L_H$，它们的广义度多项式是否必有 $GD_G=GD_H$？",
+      "title": "Kirillov 等人的问题 11.3：普通 Loopy 多项式能否决定广义度多项式"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-100651-F194-KirillovLoopyGeneralizedDegreePolynomial",
+  "review_scope": {
+    "boundary_cases": "The empty graph has loopy and generalized degree polynomials equal to one. Isolated vertices appear in the loopy product and in all subsets that contain them. Loops count once inside a subset and zero times across its cut.",
+    "correspondence": {
+      "conclusion": "The generalized degree polynomial must be equal for the two graphs, as encoded by equality of exponent-triple multisets.",
+      "correspondence": "The vertex sets retain all vertices and edge lists retain occurrences. The recursive evaluator implements loopy contraction and deletion. The powerset statistic stores exactly the coefficients of Eq. (6.10).",
+      "definitions": "Page 6 gives the multigraph conventions. Definition 1.1 on p. 3 and Proposition 2.1 on p. 7 govern ordinary loopy evaluation. Eq. (6.10) on p. 29 specifies the generalized degree polynomial.",
+      "hypotheses": "Both graphs range independently over finite undirected multigraphs, with loops and parallel edges allowed. Equality of the ordinary loopy polynomials is the antecedent.",
+      "reviewer": "site-review-hUd4AvktkYPgYkFCVFS3F3jDeDp3HAodEX_CLdzn_78",
+      "scope": "The positive claim covers all finite undirected multigraphs as in Problem 11.3. Problem 11.4 replaces the conclusion by degree-sequence equality. Corollary 6.7 uses the refined invariant as its hypothesis.",
+      "source_statement": "Kirillov et al., arXiv:2609.07728v1, §11.1, p. 63, Problem 11.3 asks whether ordinary loopy determines the generalized degree polynomial."
+    },
+    "dependencies": "The frozen Lean input uses Mathlib polynomial and finite-set operations. The proof PR imports the pinned TrureTuring evaluator and disproof, with an explicit correspondence lemma for their ordinary loopy evaluations.",
+    "domains": "Each graph has a finite natural-labelled vertex set, a list of endpoint pairs and a natural loop count supported on the vertex set. Each edge occurrence is undirected and either endpoint order may be chosen.",
+    "nonvacuity": "Any graph compared with itself gives an eligible pair. The TrureTuring solution exhibits two eight-vertex trees with one loop each, identical ordinary loopy polynomials and coefficients one and two on q²r²t².",
+    "preparer": "site-publication-7346072baf4bd7051dd2ed0fa1adba9e2323cd93",
+    "reviewer": "site-review-hUd4AvktkYPgYkFCVFS3F3jDeDp3HAodEX_CLdzn_78",
+    "source_sha256": "87242a1c092d091b62727d128482b79aab00f15dcfc6167361979cd1a794d54d",
+    "target_digest": "8e4377f9f95e1bf7dd03eef13457189bcbb1aff9eae0ff5eeba03d111ad105e4"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Anatol Kirillov",
+      "Gleb Nenashev",
+      "Boris Shapiro",
+      "Arkady Vaintrob"
+    ],
+    "locator": "§11.1, p. 63, Problem 11.3 (“Does L_G determine the generalized degree polynomial GD_G?”).",
+    "path": "README.md",
+    "prior_credit": "Kirillov, Nenashev, Shapiro and Vaintrob ask Problem 11.3 and credit Logan Crew with the generalized degree polynomial in Eq. (6.10). Their Corollary 6.7 recovers it from the refined loopy polynomial. TrureTuring’s Lean refutation of determination by the ordinary polynomial uses two eight-vertex trees with one loop added to each.",
+    "revision": "7346072baf4bd7051dd2ed0fa1adba9e2323cd93",
+    "sha256": "87242a1c092d091b62727d128482b79aab00f15dcfc6167361979cd1a794d54d"
+  },
+  "source_digest": "87242a1c092d091b62727d128482b79aab00f15dcfc6167361979cd1a794d54d",
+  "sources": {
+    "README.md": {
+      "sha256": "87242a1c092d091b62727d128482b79aab00f15dcfc6167361979cd1a794d54d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Algebra.MvPolynomial.Rename\nimport Mathlib.Algebra.Polynomial.Basic\nimport Mathlib.Data.Finset.Powerset\n\nopen scoped BigOperators\n\n/-- Each list entry is an edge occurrence. The accumulator can also hold loops. -/\ndef loopyGDValid (V : Finset ℕ) (E : List (ℕ × ℕ)) (ell : ℕ → ℕ) : Prop :=\n  (∀ e ∈ E, e.1 ∈ V ∧ e.2 ∈ V) ∧ ∀ v, v ∉ V → ell v = 0\n\n/-- Identify `b` with `a` when contracting the edge `(a, b)`. -/\ndef loopyGDContractVertex (a b v : ℕ) : ℕ := if v = b then a else v\n\ndef loopyGDContractEdge (a b : ℕ) (e : ℕ × ℕ) : ℕ × ℕ :=\n  (loopyGDContractVertex a b e.1, loopyGDContractVertex a b e.2)\n\ndef loopyGDAddLoop (ell : ℕ → ℕ) (a : ℕ) : ℕ → ℕ :=\n  Function.update ell a (ell a + 1)\n\n/-- Merge the loop counts and retain the contracted edge as one more loop. -/\ndef loopyGDContractLoops (ell : ℕ → ℕ) (a b : ℕ) : ℕ → ℕ := fun v =>\n  if v = a then ell a + ell b + 1 else if v = b then 0 else ell v\n\n/-- The ordinary loopy polynomial. The coefficient-ring indeterminate is `t`. -/\nnoncomputable def loopyGDPolynomial : Finset ℕ → List (ℕ × ℕ) → (ℕ → ℕ) →\n    MvPolynomial ℕ (Polynomial ℤ)\n  | V, [], ell => ∏ v ∈ V, MvPolynomial.X (ell v)\n  | V, (a, b) :: E, ell =>\n      if a = b then\n        loopyGDPolynomial V E (loopyGDAddLoop ell a)\n      else\n        loopyGDPolynomial (V.erase b) (E.map (loopyGDContractEdge a b))\n            (loopyGDContractLoops ell a b) +\n          MvPolynomial.C Polynomial.X * loopyGDPolynomial V E ell\ntermination_by V E ell => E.length\ndecreasing_by all_goals simp_wf\n\n/-- A loop counts once among the edges inside its vertex subset. -/\ndef loopyGDInside (E : List (ℕ × ℕ)) (ell : ℕ → ℕ) (S : Finset ℕ) : ℕ :=\n  (E.filter fun e => e.1 ∈ S ∧ e.2 ∈ S).length + ∑ v ∈ S, ell v\n\n/-- Crossing edges have exactly one endpoint in the subset. -/\ndef loopyGDCrossing (E : List (ℕ × ℕ)) (S : Finset ℕ) : ℕ :=\n  (E.filter fun e => (e.1 ∈ S) ≠ (e.2 ∈ S)).length\n\n/-- Multiplicity of each exponent triple is its coefficient in the generalized degree polynomial. -/\ndef loopyGDTriples (V : Finset ℕ) (E : List (ℕ × ℕ)) (ell : ℕ → ℕ) :\n    Multiset (ℕ × ℕ × ℕ) :=\n  V.powerset.val.map fun S => (S.card, loopyGDInside E ell S, loopyGDCrossing E S)\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V W : Finset ℕ) (E F : List (ℕ × ℕ)) (ell eta : ℕ → ℕ),\n    loopyGDValid V E ell → loopyGDValid W F eta →\n      loopyGDPolynomial V E ell = loopyGDPolynomial W F eta →\n        loopyGDTriples V E ell = loopyGDTriples W F eta\n",
+    "state": "preparing",
+    "target_digest": "8e4377f9f95e1bf7dd03eef13457189bcbb1aff9eae0ff5eeba03d111ad105e4"
+  },
+  "target_id": "proposition"
+}
